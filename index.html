@@ -122,8 +122,10 @@ $("signUp").onclick=async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||password.length<6){setAuthStatus(lang==="tr"?"E-posta gir ve en az 6 karakterli şifre kullan.":"Enter an email and a password of at least 6 characters.");return}
  setAuthStatus("");
- const {data,error}=await sb.functions.invoke("generate-content-groq",{body:{prompt,platform}});
- if(data.session)await refreshAuthUI();
+ const {data,error}=await sb.auth.signUp({email,password});
+if(error){setAuthStatus(error.message);return}
+setAuthStatus(t("checkEmail"));
+
 };
 $("signIn").onclick=async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
@@ -155,7 +157,7 @@ Language: ${lang==="tr"?"Turkish":"English"}.
 Make the result specific, useful, engaging, ready to use, and formatted clearly. For hashtags, provide relevant hashtags without explanation.`;
  $("generate").disabled=true;$("generate").textContent=t("working");$("generateStatus").textContent=t("working");
  try{
-  const {data,error}=await sb.functions.invoke("generate-content-",{body:{prompt,platform}});
+  const {data,error}=await sb.functions.invoke("generate-content-groq",{body:{prompt,platform}});
   if(error)throw error;
   const generated= data?.text||data?.content||data?.generated_text||data?.result||data?.output;
   if(!generated)throw new Error(data?.error||"The AI response was empty.");
