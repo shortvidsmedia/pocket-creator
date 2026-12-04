@@ -1,0 +1,18 @@
+{
+  "name": "POCKET CREATOR",
+  "short_name": "Pocket Creator",
+  "description": "Create without limits.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0d18",
+  "theme_color": "#10101c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
