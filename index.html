@@ -122,9 +122,7 @@ $("signUp").onclick=async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||password.length<6){setAuthStatus(lang==="tr"?"E-posta gir ve en az 6 karakterli şifre kullan.":"Enter an email and a password of at least 6 characters.");return}
  setAuthStatus("");
- const {data,error}=await sb.auth.signUp({email,password});
- if(error){setAuthStatus(error.message);return}
- setAuthStatus(t("checkEmail"));
+ const {data,error}=await sb.functions.invoke("generate-content-groq",{body:{prompt,platform}});
  if(data.session)await refreshAuthUI();
 };
 $("signIn").onclick=async()=>{
