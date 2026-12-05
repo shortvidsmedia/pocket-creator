@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,31 +11,49 @@
 <title>POCKET CREATOR</title>
 <style>
 :root{--bg:#0d0d18;--panel:#171727;--panel2:#202038;--line:#30304a;--text:#f6f4ff;--muted:#a6a4bd;--purple:#a78bfa;--cyan:#67e8f9;--pink:#f0abfc}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#34245b 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,#34245b 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 header{padding:22px 18px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:auto}
-.brand{font-weight:850;letter-spacing:1.7px;font-size:17px}.tag{color:var(--cyan);font-size:10px;letter-spacing:2px;margin-top:3px}
-select,button,input,textarea{font:inherit}select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px}
+.brand{font-weight:850;letter-spacing:1.7px;font-size:17px}
+.tag{color:var(--cyan);font-size:10px;letter-spacing:2px;margin-top:3px}
+select,button,input,textarea{font:inherit}
+select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px}
 main{max-width:760px;margin:auto;padding:8px 16px 100px}
 .hero{padding:23px 20px;border:1px solid #514078;border-radius:22px;background:linear-gradient(130deg,#211a39,#172536 80%);box-shadow:0 14px 40px #0004}
-.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}.hero h1{font-size:30px;line-height:1.08;margin:10px 0}.hero p{color:#c7c3da;margin:0;line-height:1.5}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}
+.hero h1{font-size:30px;line-height:1.08;margin:10px 0}
+.hero p{color:#c7c3da;margin:0;line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px 0}
-.tile{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:16px;text-align:left;color:var(--text);min-height:112px;cursor:pointer}
-.tile .ico{font-size:23px}.tile strong{display:block;margin:9px 0 3px}.tile small{color:var(--muted);line-height:1.35}
+.tile{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:15px;text-align:left;color:var(--text);min-height:112px;cursor:pointer}
+.tile .ico{font-size:23px}
+.tile strong{display:block;margin:9px 0 3px}
+.tile small{color:var(--muted);line-height:1.35}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:14px}
-h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+h2{font-size:18px;margin:0 0 12px}
+.muted{color:var(--muted);font-size:13px}
 label{display:block;color:#d8d5e8;font-size:13px;margin:13px 0 6px}
 input,textarea{width:100%;background:#10101c;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;outline:none}
 textarea{min-height:90px;resize:vertical}
 .primary{background:linear-gradient(100deg,#8b5cf6,#6366f1);border:0;color:white;border-radius:12px;padding:12px 16px;font-weight:750;width:100%;margin-top:13px;cursor:pointer}
 .secondary{background:#282642;border:1px solid #484268;color:var(--text);border-radius:10px;padding:9px 12px;cursor:pointer}
-.result{white-space:pre-wrap;background:#10101c;border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:13px;line-height:1.55}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
-nav{position:fixed;bottom:0;left:0;right:0;background:#11111eeF;border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}
-nav button{background:transparent;color:var(--muted);border:0;padding:8px 10px;border-radius:10px;font-size:12px;cursor:pointer}nav button.active{color:white;background:#30284d}
-.hidden{display:none!important}.pill{display:inline-block;border:1px solid #514078;color:var(--pink);padding:4px 8px;border-radius:99px;font-size:11px}
+button:disabled{opacity:.55;cursor:wait}
+.result{white-space:pre-wrap;background:#10101c;border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:13px;line-height:1.55;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1;min-width:0}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.item-actions button{font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#11111eef;border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);z-index:5}
+nav button{background:transparent;color:var(--muted);border:0;padding:8px 10px;border-radius:10px;font-size:12px;cursor:pointer}
+nav button.active{color:white;background:#30284d}
+.hidden{display:none!important}
+.pill{display:inline-block;border:1px solid #514078;color:var(--pink);padding:4px 8px;border-radius:99px;font-size:11px}
 footer{text-align:center;color:#77758f;font-size:11px;margin:26px 0}
-.status{font-size:12px;color:var(--cyan);margin-top:8px;min-height:17px}.account-actions{display:flex;gap:8px;margin-top:10px}.account-actions button{flex:1}
+.status{font-size:12px;color:var(--cyan);margin-top:8px;min-height:17px}
+.account-actions{display:flex;gap:8px;margin-top:10px}
+.account-actions button{flex:1}
+.search{margin:12px 0}
 @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:38px}}
 </style>
 </head>
@@ -43,140 +62,515 @@ footer{text-align:center;color:#77758f;font-size:11px;margin:26px 0}
  <div><div class="brand">✦ POCKET CREATOR</div><div class="tag">CREATE WITHOUT LIMITS.</div></div>
  <select id="language" aria-label="Language"><option value="en">EN</option><option value="tr">TR</option></select>
 </header>
+
 <main>
 <section id="home">
- <div class="hero"><div class="eyebrow" data-i="welcome">YOUR CREATOR WORKSPACE</div><h1 data-i="headline">Turn ideas into content.</h1><p data-i="subhead">Plan, write and save your next post — right from your phone.</p></div>
+ <div class="hero">
+  <div class="eyebrow" data-i="welcome">YOUR CREATOR WORKSPACE</div>
+  <h1 data-i="headline">Turn ideas into content.</h1>
+  <p data-i="subhead">Plan, write and save your next post — right from your phone.</p>
+ </div>
+
  <div class="panel" id="accountPanel">
   <h2 data-i="account">Your account</h2>
   <p class="muted" id="accountInfo" data-i="loginPrompt">Sign in or create an account to use AI generation.</p>
   <div id="authFields">
-   <label data-i="email">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
-   <label data-i="password">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="••••••••">
-   <div class="row"><button class="primary" id="signIn" data-i="signIn">Sign in</button><button class="secondary" id="signUp" data-i="signUp">Create account</button></div>
+   <label data-i="email">Email</label>
+   <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+   <label data-i="password">Password</label>
+   <input id="authPassword" type="password" autocomplete="current-password" placeholder="••••••••">
+   <div class="row">
+    <button class="primary" id="signIn" data-i="signIn">Sign in</button>
+    <button class="secondary" id="signUp" data-i="signUp">Create account</button>
+   </div>
   </div>
-  <div class="account-actions hidden" id="signedInActions"><button class="secondary" id="signOut" data-i="signOut">Sign out</button></div>
+  <div class="account-actions hidden" id="signedInActions">
+   <button class="secondary" id="signOut" data-i="signOut">Sign out</button>
+  </div>
   <div class="status" id="authStatus" aria-live="polite"></div>
   <p class="muted" id="usageInfo"></p>
  </div>
+
  <div class="grid">
   <button class="tile" data-open="ideas"><span class="ico">💡</span><strong data-i="ideas">Content Ideas</strong><small data-i="ideasSub">Find your next post idea</small></button>
   <button class="tile" data-open="captions"><span class="ico">✍️</span><strong data-i="captions">Captions</strong><small data-i="captionsSub">Hooks, titles and descriptions</small></button>
   <button class="tile" data-open="scripts"><span class="ico">🎬</span><strong data-i="scripts">Video Scripts</strong><small data-i="scriptsSub">Short-form video structure</small></button>
   <button class="tile" data-open="hashtags"><span class="ico">#️⃣</span><strong data-i="hashtags">Hashtags</strong><small data-i="hashtagsSub">Relevant tag suggestions</small></button>
+  <button class="tile" data-open="hooks"><span class="ico">⚡</span><strong data-i="hooks">Viral Hooks</strong><small data-i="hooksSub">Powerful opening lines</small></button>
+  <button class="tile" data-open="pack"><span class="ico">🌐</span><strong data-i="pack">All Platforms</strong><small data-i="packSub">One idea, multiple platforms</small></button>
+  <button class="tile" data-open="enhancer"><span class="ico">✨</span><strong data-i="enhancer">Content Enhancer</strong><small data-i="enhancerSub">Improve your existing content</small></button>
+  <button class="tile" data-open="score"><span class="ico">📊</span><strong data-i="score">Content Score</strong><small data-i="scoreSub">Evaluate your content</small></button>
+  <button class="tile" data-open="carousel"><span class="ico">🖼️</span><strong data-i="carousel">Carousel Creator</strong><small data-i="carouselSub">Create slide-by-slide posts</small></button>
+  <button class="tile" data-open="titles"><span class="ico">🎯</span><strong data-i="titles">Title & Thumbnail Lab</strong><small data-i="titlesSub">Improve clicks and curiosity</small></button>
+  <button class="tile" data-open="brand"><span class="ico">🎙️</span><strong data-i="brand">Brand Voice</strong><small data-i="brandSub">Set your writing identity</small></button>
   <button class="tile" data-open="library"><span class="ico">📚</span><strong data-i="library">My Library</strong><small data-i="librarySub">Your saved content</small></button>
   <button class="tile" data-open="planner"><span class="ico">🗓️</span><strong data-i="planner">Content Planner</strong><small data-i="plannerSub">A simple weekly plan</small></button>
  </div>
- <div class="panel"><span class="pill" data-i="starter">STARTER TOOLKIT</span><h2 data-i="quickTitle">A small step, a better post.</h2><p class="muted" data-i="quickText">Choose a tool above. Your saved items stay on this device.</p></div>
+
+ <div class="panel">
+  <span class="pill" data-i="starter">CREATOR TOOLKIT</span>
+  <h2 data-i="quickTitle">A small step, a better post.</h2>
+  <p class="muted" data-i="quickText">Choose a tool above. Your saved items stay on this device.</p>
+ </div>
 </section>
+
 <section id="tool" class="hidden">
  <button class="secondary" id="back" data-i="back">← Home</button>
  <div class="panel">
-  <h2 id="toolTitle">Content Ideas</h2><p class="muted" id="toolDesc"></p>
-  <div id="fields"></div><button class="primary" id="generate" data-i="generate">Generate with AI</button>
+  <h2 id="toolTitle">Content Ideas</h2>
+  <p class="muted" id="toolDesc"></p>
+  <div id="fields"></div>
+  <button class="primary" id="generate" data-i="generate">Generate with AI</button>
   <div class="status" id="generateStatus" aria-live="polite"></div>
   <div id="output" class="result hidden"></div>
-  <div class="row hidden" id="resultActions"><button class="secondary" id="copy" data-i="copy">Copy</button><button class="secondary" id="save" data-i="save">Save to library</button></div>
+  <div class="row hidden" id="resultActions">
+   <button class="secondary" id="copy" data-i="copy">Copy</button>
+   <button class="secondary" id="save" data-i="save">Save to library</button>
+  </div>
  </div>
 </section>
+
 <section id="librarySection" class="hidden">
  <button class="secondary" id="libraryBack" data-i="back">← Home</button>
- <div class="panel"><h2 data-i="library">My Library</h2><p class="muted" data-i="localNote">Saved only on this device.</p><div id="savedList"></div></div>
+ <div class="panel">
+  <h2 data-i="library">My Library</h2>
+  <p class="muted" data-i="localNote">Saved only on this device.</p>
+  <input class="search" id="librarySearch" type="search" data-placeholder="searchSaved" placeholder="Search saved content...">
+  <div id="savedList"></div>
+ </div>
 </section>
+
 <section id="plannerSection" class="hidden">
  <button class="secondary" id="plannerBack" data-i="back">← Home</button>
- <div class="panel"><h2 data-i="planner">Content Planner</h2><p class="muted" data-i="plannerIntro">A simple starter plan for the week.</p><div id="week"></div></div>
+ <div class="panel">
+  <h2 data-i="planner">Content Planner</h2>
+  <p class="muted" data-i="plannerIntro">A simple starter plan for the week.</p>
+  <div id="week"></div>
+ </div>
 </section>
-<footer>POCKET CREATOR · BETA 0.2 · <span data-i="offline">Works offline after first visit</span></footer>
+
+<footer>POCKET CREATOR · BETA 0.3 · <span data-i="offline">Works offline after first visit</span></footer>
 </main>
+
 <nav>
  <button class="active" data-nav="home">⌂ <span data-i="home">Home</span></button>
  <button data-nav="ideas">💡 <span data-i="ideas">Ideas</span></button>
  <button data-nav="scripts">🎬 <span data-i="scripts">Scripts</span></button>
  <button data-nav="library">📚 <span data-i="library">Library</span></button>
 </nav>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* Public project settings. Never put a Supabase secret key or Gemini key here. */
+/* Public Supabase project settings. Keep secret keys on the server only. */
 const SUPABASE_URL="https://jkhterdgjcvplaxdlenm.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_KSfwOuc-X1Q0eQtoH43sUQ_JdxRGrb_";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
 const translations={
- en:{welcome:"YOUR CREATOR WORKSPACE",headline:"Turn ideas into content.",subhead:"Plan, write and save your next post — right from your phone.",account:"Your account",loginPrompt:"Sign in or create an account to use AI generation.",email:"Email",password:"Password",signIn:"Sign in",signUp:"Create account",signOut:"Sign out",signedIn:"Signed in as",starter:"STARTER TOOLKIT",quickTitle:"A small step, a better post.",quickText:"Choose a tool above. Your saved items stay on this device.",ideas:"Content Ideas",ideasSub:"Find your next post idea",captions:"Captions",captionsSub:"Hooks, titles and descriptions",scripts:"Video Scripts",scriptsSub:"Short-form video structure",hashtags:"Hashtags",hashtagsSub:"Relevant tag suggestions",library:"My Library",librarySub:"Your saved content",planner:"Content Planner",plannerSub:"A simple weekly plan",back:"← Home",generate:"Generate with AI",copy:"Copy",save:"Save to library",localNote:"Saved only on this device.",plannerIntro:"A simple starter plan for the week.",offline:"Works offline after first visit",home:"Home",topic:"Your topic or niche",platform:"Platform",tone:"Tone",audience:"Audience (optional)",topicPlaceholder:"e.g. fitness, coffee shop, travel",platformOptions:["Instagram","TikTok","YouTube Shorts"],toneOptions:["Friendly","Bold","Educational","Funny"],ideasDesc:"Enter a niche and get practical post prompts.",captionsDesc:"Create a hook and caption framework for your post.",scriptsDesc:"Build a short-video script.",hashtagsDesc:"Get a starter set of topic-based hashtags.",ideaLabel:"Post idea",hookLabel:"Opening hook",captionLabel:"Caption framework",scriptLabel:"Video script",tagsLabel:"Suggested hashtags",days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],plan:["Educational tip","Behind the scenes","Common mistake","Quick tutorial","Personal story","Question for audience","Weekly recap"],empty:"Nothing saved yet.",delete:"Delete",copied:"Copied",saved:"Saved to your library.",needLogin:"Please sign in first.",enterTopic:"Enter a topic first.",working:"Generating with AI…",limit:"Daily free limit reached (3 generations).",authReady:"Account connected.",checkEmail:"Account created. Check your email to confirm, then sign in.",badAuth:"Authentication failed. Check your email and password.",genericError:"Something went wrong. Please try again.",remaining:"Today's free generations",loggedOut:"Not signed in."},
- tr:{welcome:"İÇERİK ÜRETİM ALANIN",headline:"Fikirlerini içeriğe dönüştür.",subhead:"Telefonundan paylaşımını planla, yaz ve kaydet.",account:"Hesabın",loginPrompt:"Yapay zekâ ile içerik üretmek için giriş yap veya hesap oluştur.",email:"E-posta",password:"Şifre",signIn:"Giriş yap",signUp:"Hesap oluştur",signOut:"Çıkış yap",signedIn:"Giriş yapıldı:",starter:"BAŞLANGIÇ ARAÇLARI",quickTitle:"Küçük bir adım, daha iyi bir paylaşım.",quickText:"Yukarıdan bir araç seç. Kaydettiklerin bu telefonda saklanır.",ideas:"İçerik Fikirleri",ideasSub:"Yeni paylaşım fikirleri bul",captions:"Başlık ve Açıklama",captionsSub:"Kanca, başlık ve açıklama",scripts:"Video Senaryoları",scriptsSub:"Kısa video akışı oluştur",hashtags:"Hashtagler",hashtagsSub:"Konuya uygun etiket önerileri",library:"Arşivim",librarySub:"Kaydettiğin içerikler",planner:"İçerik Takvimi",plannerSub:"Basit haftalık plan",back:"← Ana sayfa",generate:"Yapay zekâ ile oluştur",copy:"Kopyala",save:"Arşive kaydet",localNote:"Yalnızca bu cihazda saklanır.",plannerIntro:"Haftalık başlangıç içerik planı.",offline:"İlk ziyaretten sonra çevrimdışı çalışır",home:"Ana sayfa",topic:"Konu veya nişin",platform:"Platform",tone:"Üslup",audience:"Hedef kitle (isteğe bağlı)",topicPlaceholder:"örn. fitness, kahve, seyahat",platformOptions:["Instagram","TikTok","YouTube Shorts"],toneOptions:["Samimi","Cesur","Eğitici","Eğlenceli"],ideasDesc:"Bir konu gir, uygulanabilir paylaşım fikirleri al.",captionsDesc:"Paylaşımın için dikkat çekici giriş ve açıklama taslağı oluştur.",scriptsDesc:"Kısa video için bir senaryo hazırla.",hashtagsDesc:"Konuna göre hashtag önerileri al.",ideaLabel:"İçerik fikri",hookLabel:"Açılış cümlesi",captionLabel:"Açıklama taslağı",scriptLabel:"Video senaryosu",tagsLabel:"Hashtag önerileri",days:["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"],plan:["Bilgilendirici ipucu","Kamera arkası","Yaygın hata","Hızlı öğretici","Kişisel hikâye","Takipçiye soru","Haftalık özet"],empty:"Henüz kayıt yok.",delete:"Sil",copied:"Kopyalandı",saved:"Arşivine kaydedildi.",needLogin:"Önce hesabına giriş yap.",enterTopic:"Önce bir konu yaz.",working:"Yapay zekâ içerik oluşturuyor…",limit:"Günlük ücretsiz üretim sınırına ulaştın (3 üretim).",authReady:"Hesap bağlandı.",checkEmail:"Hesap oluşturuldu. E-postanı doğrula, ardından giriş yap.",badAuth:"Giriş başarısız. E-posta ve şifreni kontrol et.",genericError:"Bir hata oluştu. Tekrar dene.",remaining:"Bugünkü ücretsiz üretim hakkı",loggedOut:"Giriş yapılmadı."}
+en:{
+welcome:"YOUR CREATOR WORKSPACE",headline:"Turn ideas into content.",subhead:"Plan, write and save your next post — right from your phone.",
+account:"Your account",loginPrompt:"Sign in or create an account to use AI generation.",email:"Email",password:"Password",signIn:"Sign in",signUp:"Create account",signOut:"Sign out",signedIn:"Signed in as",
+starter:"CREATOR TOOLKIT",quickTitle:"A small step, a better post.",quickText:"Choose a tool above. Your saved items stay on this device.",
+ideas:"Content Ideas",ideasSub:"Find your next post idea",captions:"Captions",captionsSub:"Hooks, titles and descriptions",scripts:"Video Scripts",scriptsSub:"Short-form video structure",hashtags:"Hashtags",hashtagsSub:"Relevant tag suggestions",
+hooks:"Viral Hooks",hooksSub:"Powerful opening lines",pack:"All Platforms",packSub:"One idea, multiple platforms",enhancer:"Content Enhancer",enhancerSub:"Improve your existing content",score:"Content Score",scoreSub:"Evaluate your content",carousel:"Carousel Creator",carouselSub:"Create slide-by-slide posts",titles:"Title & Thumbnail Lab",titlesSub:"Improve clicks and curiosity",brand:"Brand Voice",brandSub:"Set your writing identity",
+library:"My Library",librarySub:"Your saved content",planner:"Content Planner",plannerSub:"A simple weekly plan",back:"← Home",generate:"Generate with AI",copy:"Copy",save:"Save to library",localNote:"Saved only on this device.",plannerIntro:"A simple starter plan for the week.",offline:"Works offline after first visit",home:"Home",
+topic:"Your topic or niche",platform:"Platform",tone:"Tone",audience:"Audience (optional)",topicPlaceholder:"e.g. fitness, coffee shop, travel",platformOptions:["Instagram","TikTok","YouTube Shorts","All platforms"],toneOptions:["Friendly","Bold","Educational","Funny","Professional","Persuasive"],
+ideasDesc:"Enter a niche and get practical post prompts.",captionsDesc:"Create a hook and caption framework for your post.",scriptsDesc:"Build a short-video script.",hashtagsDesc:"Get a starter set of topic-based hashtags.",hooksDesc:"Generate strong opening hooks that make people stop scrolling.",packDesc:"Turn one topic into platform-specific content for Instagram, TikTok and YouTube Shorts.",enhancerDesc:"Paste your existing content and let AI improve clarity, impact and structure.",scoreDesc:"Evaluate your draft and get a practical improvement report. This is an AI estimate, not a prediction of actual performance.",carouselDesc:"Create a structured carousel with a strong first slide and a clear call to action.",titlesDesc:"Generate clickable title options and thumbnail concepts without misleading viewers.",brandDesc:"Define your brand's writing style. Save it on this device and use it in future generations.",
+ideaLabel:"Post idea",hookLabel:"Opening hook",captionLabel:"Caption framework",scriptLabel:"Video script",tagsLabel:"Suggested hashtags",
+days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],plan:["Educational tip","Behind the scenes","Common mistake","Quick tutorial","Personal story","Question for audience","Weekly recap"],
+empty:"Nothing saved yet.",delete:"Delete",edit:"Edit",duplicate:"Duplicate",share:"Share",copied:"Copied",saved:"Saved to your library.",needLogin:"Please sign in first.",enterTopic:"Enter a topic or content first.",working:"Generating with AI…",limit:"Daily free limit reached (3 generations).",authReady:"Account connected.",checkEmail:"Account created. Check your email to confirm, then sign in.",badAuth:"Authentication failed. Check your email and password.",genericError:"Something went wrong. Please try again.",remaining:"Today's free generations",loggedOut:"Not signed in.",
+searchSaved:"Search saved content...",noResults:"No matching content.",confirmDelete:"Delete this saved item?",editPrompt:"Edit your saved content:",brandStyle:"Describe your brand voice",brandPlaceholder:"Example: confident, friendly, concise, expert, humorous...",brandSaved:"Brand voice saved on this device.",brandLoaded:"Your saved brand voice will be included in future AI prompts.",contentLabel:"Your existing content",contentPlaceholder:"Paste your draft here...",extraLabel:"Extra instructions (optional)",extraPlaceholder:"Add any details or requirements...",slidesLabel:"Number of slides",brandFieldLabel:"Your brand voice",brandEmpty:"No brand voice saved yet. You can create one with the Brand Voice tool.",shareError:"Sharing is not supported here. Content copied if clipboard is available."
+},
+tr:{
+welcome:"İÇERİK ÜRETİM ALANIN",headline:"Fikirlerini içeriğe dönüştür.",subhead:"Telefonundan paylaşımını planla, yaz ve kaydet.",
+account:"Hesabın",loginPrompt:"Yapay zekâ ile içerik üretmek için giriş yap veya hesap oluştur.",email:"E-posta",password:"Şifre",signIn:"Giriş yap",signUp:"Hesap oluştur",signOut:"Çıkış yap",signedIn:"Giriş yapıldı:",
+starter:"İÇERİK ÜRETİM ARAÇLARI",quickTitle:"Küçük bir adım, daha iyi bir paylaşım.",quickText:"Yukarıdan bir araç seç. Kaydettiklerin bu telefonda saklanır.",
+ideas:"İçerik Fikirleri",ideasSub:"Yeni paylaşım fikirleri bul",captions:"Başlık ve Açıklama",captionsSub:"Kanca, başlık ve açıklama",scripts:"Video Senaryoları",scriptsSub:"Kısa video akışı oluştur",hashtags:"Hashtagler",hashtagsSub:"Konuya uygun etiket önerileri",
+hooks:"Viral Açılışlar",hooksSub:"Dikkat çeken ilk cümleler",pack:"Tüm Platformlar",packSub:"Tek fikir, farklı platformlar",enhancer:"İçerik Geliştirici",enhancerSub:"Mevcut içeriğini iyileştir",score:"İçerik Puanı",scoreSub:"İçeriğini değerlendir",carousel:"Carousel Oluşturucu",carouselSub:"Slayt slayt paylaşım hazırla",titles:"Başlık ve Kapak Laboratuvarı",titlesSub:"Tıklanma merakını artır",brand:"Marka Üslubu",brandSub:"Yazım kimliğini belirle",
+library:"Arşivim",librarySub:"Kaydettiğin içerikler",planner:"İçerik Takvimi",plannerSub:"Basit haftalık plan",back:"← Ana sayfa",generate:"Yapay zekâ ile oluştur",copy:"Kopyala",save:"Arşive kaydet",localNote:"Yalnızca bu cihazda saklanır.",plannerIntro:"Haftalık başlangıç içerik planı.",offline:"İlk ziyaretten sonra çevrimdışı çalışır",home:"Ana sayfa",
+topic:"Konu veya nişin",platform:"Platform",tone:"Üslup",audience:"Hedef kitle (isteğe bağlı)",topicPlaceholder:"örn. fitness, kahve, seyahat",platformOptions:["Instagram","TikTok","YouTube Shorts","Tüm platformlar"],toneOptions:["Samimi","Cesur","Eğitici","Eğlenceli","Profesyonel","İkna edici"],
+ideasDesc:"Bir konu gir, uygulanabilir paylaşım fikirleri al.",captionsDesc:"Paylaşımın için dikkat çekici giriş ve açıklama taslağı oluştur.",scriptsDesc:"Kısa video için bir senaryo hazırla.",hashtagsDesc:"Konuna göre hashtag önerileri al.",hooksDesc:"Kaydırmayı durduracak güçlü açılış cümleleri oluştur.",packDesc:"Tek bir konuyu Instagram, TikTok ve YouTube Shorts için ayrı içeriklere dönüştür.",enhancerDesc:"Mevcut metnini yapay zekâ ile daha net, etkili ve güçlü hâle getir.",scoreDesc:"Taslağını değerlendir ve geliştirme raporu hazırla. Bu yapay zekâ tahminidir, gerçek performans garantisi değildir.",carouselDesc:"Güçlü bir ilk slayt ve net bir çağrı içeren carousel hazırla.",titlesDesc:"Yanıltıcı olmadan dikkat çekici başlıklar ve kapak fikirleri oluştur.",brandDesc:"Markanın yazım üslubunu tanımla. Bu telefona kaydet ve sonraki üretimlerde kullan.",
+ideaLabel:"İçerik fikri",hookLabel:"Açılış cümlesi",captionLabel:"Açıklama taslağı",scriptLabel:"Video senaryosu",tagsLabel:"Hashtag önerileri",
+days:["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"],plan:["Bilgilendirici ipucu","Kamera arkası","Yaygın hata","Hızlı öğretici","Kişisel hikâye","Takipçiye soru","Haftalık özet"],
+empty:"Henüz kayıt yok.",delete:"Sil",edit:"Düzenle",duplicate:"Çoğalt",share:"Paylaş",copied:"Kopyalandı",saved:"Arşivine kaydedildi.",needLogin:"Önce hesabına giriş yap.",enterTopic:"Önce bir konu veya içerik gir.",working:"Yapay zekâ içerik oluşturuyor…",limit:"Günlük ücretsiz üretim sınırına ulaştın (3 üretim).",authReady:"Hesap bağlandı.",checkEmail:"Hesap oluşturuldu. E-postanı doğrula, ardından giriş yap.",badAuth:"Giriş başarısız. E-posta ve şifreni kontrol et.",genericError:"Bir hata oluştu. Tekrar dene.",remaining:"Bugünkü ücretsiz üretim hakkı",loggedOut:"Giriş yapılmadı.",
+searchSaved:"Arşivde ara...",noResults:"Eşleşen içerik bulunamadı.",confirmDelete:"Bu kayıt silinsin mi?",editPrompt:"Kaydettiğin içeriği düzenle:",brandStyle:"Marka üslubunu tanımla",brandPlaceholder:"Örnek: kendinden emin, samimi, kısa, uzman, esprili...",brandSaved:"Marka üslubu bu cihaza kaydedildi.",brandLoaded:"Kaydettiğin marka üslubu sonraki yapay zekâ isteklerine eklenecek.",contentLabel:"Mevcut içeriğin",contentPlaceholder:"Taslağını buraya yapıştır...",extraLabel:"Ek talimatlar (isteğe bağlı)",extraPlaceholder:"Ek ayrıntı veya gereksinimleri yaz...",slidesLabel:"Slayt sayısı",brandFieldLabel:"Marka üslubun",brandEmpty:"Henüz kayıtlı marka üslubun yok. Marka Üslubu aracından oluşturabilirsin.",shareError:"Paylaşım desteklenmiyor. Pano kullanılabiliyorsa içerik kopyalandı."
+}
 };
+
 let lang="en",current="ideas",lastOutput="";
 const $=id=>document.getElementById(id);
-function t(k){return translations[lang][k]||translations.en[k]||k}
-function applyLanguage(){document.documentElement.lang=lang;$("language").value=lang;document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));if(!$("tool").classList.contains("hidden"))openTool(current);renderPlanner();renderLibrary();refreshAuthUI();}
-$("language").addEventListener("change",e=>{lang=e.target.value;applyLanguage()});
-function show(section){["home","tool","librarySection","plannerSection"].forEach(id=>$(id).classList.toggle("hidden",id!==section));}
-function setAuthStatus(message){$("authStatus").textContent=message||""}
-async function refreshAuthUI(){
- const {data:{session}}=await sb.auth.getSession();
- $("authFields").classList.toggle("hidden",!!session);
- $("signedInActions").classList.toggle("hidden",!session);
- $("accountInfo").textContent=session?`${t("signedIn")} ${session.user.email}`:t("loginPrompt");
- $("usageInfo").textContent=session?t("authReady"):"";
+const STORAGE_KEY="pc_saved";
+const BRAND_KEY="pc_brand_voice";
+
+function t(k){return translations[lang][k]??translations.en[k]??k}
+function readSaved(){
+ try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");return Array.isArray(value)?value:[]}
+ catch(e){return []}
 }
+function writeSaved(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
+function getBrandVoice(){try{return localStorage.getItem(BRAND_KEY)||""}catch(e){return ""}}
+
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ $("language").value=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+ document.querySelectorAll("[data-placeholder]").forEach(el=>el.placeholder=t(el.dataset.placeholder));
+ if(!$("tool").classList.contains("hidden"))openTool(current);
+ renderPlanner();
+ renderLibrary();
+ refreshAuthUI();
+}
+$("language").addEventListener("change",e=>{lang=e.target.value;applyLanguage()});
+
+function show(section){
+ ["home","tool","librarySection","plannerSection"].forEach(id=>$(id).classList.toggle("hidden",id!==section));
+}
+function setAuthStatus(message){$("authStatus").textContent=message||""}
+
+async function refreshAuthUI(){
+ try{
+  const {data:{session}}=await sb.auth.getSession();
+  $("authFields").classList.toggle("hidden",!!session);
+  $("signedInActions").classList.toggle("hidden",!session);
+  $("accountInfo").textContent=session?`${t("signedIn")} ${session.user.email}`:t("loginPrompt");
+  $("usageInfo").textContent=session?t("authReady"):t("loggedOut");
+ }catch(e){$("usageInfo").textContent=t("genericError")}
+}
+
 $("signUp").onclick=async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||password.length<6){setAuthStatus(lang==="tr"?"E-posta gir ve en az 6 karakterli şifre kullan.":"Enter an email and a password of at least 6 characters.");return}
  setAuthStatus("");
- const {data,error}=await sb.auth.signUp({email,password});
-if(error){setAuthStatus(error.message);return}
-setAuthStatus(t("checkEmail"));
-
+ const {error}=await sb.auth.signUp({email,password});
+ if(error){setAuthStatus(error.message);return}
+ setAuthStatus(t("checkEmail"));
 };
+
 $("signIn").onclick=async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||!password){setAuthStatus(lang==="tr"?"E-posta ve şifre gerekli.":"Email and password are required.");return}
  const {error}=await sb.auth.signInWithPassword({email,password});
  if(error){setAuthStatus(error.message);return}
- setAuthStatus(t("authReady"));await refreshAuthUI();
+ setAuthStatus(t("authReady"));
+ await refreshAuthUI();
 };
-$("signOut").onclick=async()=>{await sb.auth.signOut();setAuthStatus("");await refreshAuthUI()};
+
+$("signOut").onclick=async()=>{
+ await sb.auth.signOut();
+ setAuthStatus("");
+ await refreshAuthUI();
+};
 sb.auth.onAuthStateChange(()=>{refreshAuthUI()});
+
+function addField(id,label,type="text",placeholder="",options=null){
+ const wrap=document.createElement("div");
+ const lab=document.createElement("label");
+ lab.textContent=label;
+ wrap.appendChild(lab);
+ let el;
+ if(type==="select"){
+  el=document.createElement("select");
+  (options||[]).forEach(v=>{
+   const o=document.createElement("option");
+   o.textContent=v;o.value=v;el.appendChild(o);
+  });
+ }else if(type==="textarea"){
+  el=document.createElement("textarea");
+  el.placeholder=placeholder;
+ }else if(type==="number"){
+  el=document.createElement("input");
+  el.type="number";el.min="3";el.max="12";el.value="7";
+ }else{
+  el=document.createElement("input");
+  el.type="text";el.placeholder=placeholder;
+ }
+ el.id="f_"+id;
+ wrap.appendChild(el);
+ $("fields").appendChild(wrap);
+ return el;
+}
+
+const toolDescriptions={
+ ideas:"ideasDesc",captions:"captionsDesc",scripts:"scriptsDesc",hashtags:"hashtagsDesc",
+ hooks:"hooksDesc",pack:"packDesc",enhancer:"enhancerDesc",score:"scoreDesc",
+ carousel:"carouselDesc",titles:"titlesDesc",brand:"brandDesc"
+};
+
 function openTool(name){
- current=name;show("tool");$("toolTitle").textContent=t(name);$("toolDesc").textContent=t(name+"Desc");$("output").classList.add("hidden");$("resultActions").classList.add("hidden");$("generateStatus").textContent="";$("fields").innerHTML="";
- const fields=[["topic",t("topic"),"text"],["platform",t("platform"),"select"],["tone",t("tone"),"select"],["audience",t("audience"),"text"]];
- fields.forEach(([id,label,type])=>{let wrap=document.createElement("div"),lab=document.createElement("label");lab.textContent=label;wrap.appendChild(lab);let el;if(type==="select"){el=document.createElement("select");let opts=id==="platform"?t("platformOptions"):t("toneOptions");opts.forEach(v=>{let o=document.createElement("option");o.textContent=v;o.value=v;el.appendChild(o)})}else{el=document.createElement("input");el.placeholder=id==="topic"?t("topicPlaceholder"):"";}el.id="f_"+id;wrap.appendChild(el);$("fields").appendChild(wrap)});
+ current=name;
+ show("tool");
+ $("toolTitle").textContent=t(name);
+ $("toolDesc").textContent=t(toolDescriptions[name]||"ideasDesc");
+ $("output").classList.add("hidden");
+ $("resultActions").classList.add("hidden");
+ $("generateStatus").textContent="";
+ $("fields").innerHTML="";
+
+ if(name==="brand"){
+  const el=addField("brand",t("brandStyle"),"textarea",t("brandPlaceholder"));
+  el.value=getBrandVoice();
+  const note=document.createElement("p");
+  note.className="muted";
+  note.textContent=t("brandLoaded");
+  $("fields").appendChild(note);
+ }else{
+  if(name==="enhancer"||name==="score"){
+   addField("content",t("contentLabel"),"textarea",t("contentPlaceholder"));
+  }else{
+   addField("topic",t("topic"),"text",t("topicPlaceholder"));
+  }
+
+  addField("platform",t("platform"),"select","",t("platformOptions"));
+  addField("tone",t("tone"),"select","",t("toneOptions"));
+  addField("audience",t("audience"),"text","");
+  if(name==="carousel")addField("slides",t("slidesLabel"),"number");
+  if(name==="enhancer"||name==="titles")addField("extra",t("extraLabel"),"textarea",t("extraPlaceholder"));
+ }
+
  $("generate").onclick=generate;
 }
+
+function buildPrompt(){
+ const brand=getBrandVoice();
+ if(current==="brand"){
+  const voice=$("f_brand").value.trim();
+  if(!voice)return {error:lang==="tr"?"Marka üslubunu yaz.":"Enter your brand voice."};
+  return {brandOnly:true,voice};
+ }
+
+ const topic=$("f_topic")?.value.trim()||"";
+ const content=$("f_content")?.value.trim()||"";
+ const platform=$("f_platform")?.value||"";
+ const tone=$("f_tone")?.value||"";
+ const audience=$("f_audience")?.value.trim()||"";
+ const extra=$("f_extra")?.value.trim()||"";
+ const slides=$("f_slides")?.value||"7";
+
+ if(!topic&&!content)return {error:t("enterTopic")};
+
+ const language=lang==="tr"?"Turkish":"English";
+ const typeNames={
+  ideas:"social media content ideas",
+  captions:"social media caption with a strong hook",
+  scripts:"short-form video script",
+  hashtags:"relevant social media hashtags",
+  hooks:"scroll-stopping viral-style opening hooks",
+  pack:"a complete multi-platform content package",
+  enhancer:"an improved version of the supplied content",
+  score:"a detailed content quality evaluation",
+  carousel:"a slide-by-slide social media carousel",
+  titles:"clickable titles and thumbnail concepts"
+ };
+
+ let prompt="";
+ if(current==="enhancer"||current==="score"){
+  prompt=`Task: ${typeNames[current]}.
+Existing content:
+${content}
+`;
+ }else{
+  prompt=`Task: Create ${typeNames[current]||"social media content"}.
+Topic: ${topic}
+`;
+ }
+
+ prompt+=`Platform: ${platform||"Instagram"}.
+Tone: ${tone||"Friendly"}.
+Target audience: ${audience||"General audience"}.
+Language: ${language}.
+`;
+ if(brand)prompt+=`Brand voice guidelines: ${brand}.\n`;
+ if(current==="pack")prompt+="Create separate, optimized versions for Instagram, TikTok and YouTube Shorts. Do not simply repeat the same text.\n";
+ if(current==="carousel")prompt+=`Create exactly ${slides} slides. Give each slide a headline and concise body text. Make slide 1 compelling and finish with a call to action.\n`;
+ if(current==="score")prompt+="Give a score out of 100, explain the strengths, weaknesses, clarity, hook, audience fit and actionable improvements. Make clear this is an editorial assessment, not a prediction of actual reach.\n";
+ if(current==="titles")prompt+="Give 10 title options and 5 thumbnail concepts. Include concise thumbnail text suggestions. Avoid misleading clickbait.\n";
+ if(extra)prompt+=`Additional instructions: ${extra}\n`;
+ prompt+="Make the result specific, useful, engaging, ready to use and clearly formatted.";
+ return {prompt,platform};
+}
+
 async function generate(){
  const {data:{session}}=await sb.auth.getSession();
  if(!session){$("generateStatus").textContent=t("needLogin");return}
- const topic=$("f_topic").value.trim();
- if(!topic){$("generateStatus").textContent=t("enterTopic");return}
- const platform=$("f_platform").value,tone=$("f_tone").value,audience=$("f_audience").value.trim();
- const toolNames={ideas:"content ideas",captions:"social media caption",scripts:"short-form video script",hashtags:"hashtags"};
- const prompt=`Create ${toolNames[current]||"social media content"} for the topic: ${topic}.
-Platform: ${platform}.
-Tone: ${tone}.
-Target audience: ${audience||"general audience"}.
-Language: ${lang==="tr"?"Turkish":"English"}.
-Make the result specific, useful, engaging, ready to use, and formatted clearly. For hashtags, provide relevant hashtags without explanation.`;
- $("generate").disabled=true;$("generate").textContent=t("working");$("generateStatus").textContent=t("working");
+
+ const request=buildPrompt();
+ if(request.error){$("generateStatus").textContent=request.error;return}
+
+ if(request.brandOnly){
+  try{
+   localStorage.setItem(BRAND_KEY,request.voice);
+   $("generateStatus").textContent=t("brandSaved");
+   return;
+  }catch(e){
+   $("generateStatus").textContent=t("genericError");
+   return;
+  }
+ }
+
+ $("generate").disabled=true;
+ $("generate").textContent=t("working");
+ $("generateStatus").textContent=t("working");
+
  try{
-  const {data,error}=await sb.functions.invoke("generate-content-groq",{body:{prompt,platform}});
+  const {data,error}=await sb.functions.invoke("generate-content-groq",{
+   body:{prompt:request.prompt,platform:request.platform}
+  });
   if(error)throw error;
-  const generated= data?.text||data?.content||data?.generated_text||data?.result||data?.output;
+  const generated=data?.text||data?.content||data?.generated_text||data?.result||data?.output;
   if(!generated)throw new Error(data?.error||"The AI response was empty.");
-  lastOutput=generated;$("output").textContent=generated;$("output").classList.remove("hidden");$("resultActions").classList.remove("hidden");$("generateStatus").textContent="";
+
+  lastOutput=generated;
+  $("output").textContent=generated;
+  $("output").classList.remove("hidden");
+  $("resultActions").classList.remove("hidden");
+  $("generateStatus").textContent="";
  }catch(err){
   let msg=err?.message||t("genericError");
   if(/daily_limit_reached|limit/i.test(msg))msg=t("limit");
   $("generateStatus").textContent=msg;
- }finally{$("generate").disabled=false;$("generate").textContent=t("generate")}
+ }finally{
+  $("generate").disabled=false;
+  $("generate").textContent=t("generate");
+ }
 }
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(lastOutput);$("copy").textContent=t("copied");setTimeout(()=>$("copy").textContent=t("copy"),1300)}catch(e){alert(lastOutput)}};
-$("save").onclick=()=>{let arr=JSON.parse(localStorage.getItem("pc_saved")||"[]");arr.unshift({id:Date.now(),type:current,text:lastOutput});localStorage.setItem("pc_saved",JSON.stringify(arr));$("save").textContent=t("saved");setTimeout(()=>$("save").textContent=t("save"),1300)};
-function renderLibrary(){let arr=JSON.parse(localStorage.getItem("pc_saved")||"[]");$("savedList").innerHTML="";if(!arr.length){$("savedList").textContent=t("empty");return}arr.forEach(item=>{let d=document.createElement("div");d.className="item";let p=document.createElement("p");p.textContent=item.text;p.style.whiteSpace="pre-wrap";let b=document.createElement("button");b.className="secondary";b.textContent=t("delete");b.onclick=()=>{localStorage.setItem("pc_saved",JSON.stringify(arr.filter(x=>x.id!==item.id)));renderLibrary()};d.append(p,b);$("savedList").appendChild(d)})}
-function renderPlanner(){$("week").innerHTML="";t("days").forEach((day,i)=>{let d=document.createElement("div");d.className="item";let strong=document.createElement("strong");strong.textContent=day;let p=document.createElement("div");p.className="muted";p.textContent=t("plan")[i];d.append(strong,p);$("week").appendChild(d)})}
-function openLibrary(){renderLibrary();show("librarySection")}function openPlanner(){renderPlanner();show("plannerSection")}
-document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>b.dataset.open==="library"?openLibrary():b.dataset.open==="planner"?openPlanner():openTool(b.dataset.open));
-document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");let n=b.dataset.nav;n==="home"?(show("home")):n==="library"?openLibrary():openTool(n)});
-$("back").onclick=()=>show("home");$("libraryBack").onclick=()=>show("home");$("plannerBack").onclick=()=>show("home");
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-applyLanguage();renderPlanner();refreshAuthUI();
+
+$("copy").onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(lastOutput);
+  $("copy").textContent=t("copied");
+  setTimeout(()=>$("copy").textContent=t("copy"),1300);
+ }catch(e){alert(lastOutput)}
+};
+
+$("save").onclick=()=>{
+ if(!lastOutput)return;
+ try{
+  const arr=readSaved();
+  arr.unshift({id:Date.now()+"_"+Math.random().toString(36).slice(2,7),type:current,text:lastOutput,createdAt:new Date().toISOString()});
+  writeSaved(arr);
+  $("save").textContent=t("saved");
+  setTimeout(()=>$("save").textContent=t("save"),1300);
+ }catch(e){
+  $("generateStatus").textContent=t("genericError");
+ }
+};
+
+function renderLibrary(){
+ const arr=readSaved();
+ const query=($("librarySearch")?.value||"").trim().toLowerCase();
+ const list=$("savedList");
+ list.innerHTML="";
+ const filtered=arr.filter(item=>(item.text||"").toLowerCase().includes(query)||(item.type||"").toLowerCase().includes(query));
+
+ if(!filtered.length){
+  list.textContent=arr.length?t("noResults"):t("empty");
+  return;
+ }
+
+ filtered.forEach(item=>{
+  const d=document.createElement("div");d.className="item";
+  const title=document.createElement("strong");
+  title.textContent=t(item.type)||item.type||"Saved content";
+  const p=document.createElement("p");
+  p.textContent=item.text||"";
+  p.style.whiteSpace="pre-wrap";
+  p.style.overflowWrap="anywhere";
+  const actions=document.createElement("div");
+  actions.className="item-actions";
+
+  const makeButton=(label,handler)=>{
+   const b=document.createElement("button");
+   b.className="secondary";
+   b.textContent=label;
+   b.onclick=handler;
+   actions.appendChild(b);
+  };
+
+  makeButton(t("edit"),()=>{
+   const revised=prompt(t("editPrompt"),item.text||"");
+   if(revised===null)return;
+   const all=readSaved();
+   const target=all.find(x=>String(x.id)===String(item.id));
+   if(target){target.text=revised;writeSaved(all);renderLibrary()}
+  });
+
+  makeButton(t("duplicate"),()=>{
+   const all=readSaved();
+   all.unshift({...item,id:Date.now()+"_"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString()});
+   writeSaved(all);renderLibrary();
+  });
+
+  makeButton(t("share"),async()=>{
+   try{
+    if(navigator.share){
+     await navigator.share({title:"POCKET CREATOR",text:item.text||""});
+    }else{
+     await navigator.clipboard.writeText(item.text||"");
+     alert(t("copied"));
+    }
+   }catch(e){
+    if(e.name!=="AbortError")alert(t("shareError"));
+   }
+  });
+
+  makeButton(t("delete"),()=>{
+   if(!confirm(t("confirmDelete")))return;
+   writeSaved(readSaved().filter(x=>String(x.id)!==String(item.id)));
+   renderLibrary();
+  });
+
+  d.append(title,p,actions);
+  list.appendChild(d);
+ });
+}
+
+$("librarySearch").addEventListener("input",renderLibrary);
+
+function renderPlanner(){
+ $("week").innerHTML="";
+ t("days").forEach((day,i)=>{
+  const d=document.createElement("div");d.className="item";
+  const strong=document.createElement("strong");strong.textContent=day;
+  const p=document.createElement("div");p.className="muted";p.textContent=t("plan")[i];
+  d.append(strong,p);
+  $("week").appendChild(d);
+ });
+}
+
+function openLibrary(){renderLibrary();show("librarySection")}
+function openPlanner(){renderPlanner();show("plannerSection")}
+
+document.querySelectorAll("[data-open]").forEach(b=>{
+ b.onclick=()=>{
+  const name=b.dataset.open;
+  if(name==="library")openLibrary();
+  else if(name==="planner")openPlanner();
+  else openTool(name);
+ };
+});
+
+document.querySelectorAll("[data-nav]").forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  const n=b.dataset.nav;
+  if(n==="home")show("home");
+  else if(n==="library")openLibrary();
+  else openTool(n);
+ };
+});
+
+$("back").onclick=()=>show("home");
+$("libraryBack").onclick=()=>show("home");
+$("plannerBack").onclick=()=>show("home");
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+
+applyLanguage();
+renderPlanner();
+refreshAuthUI();
 </script>
-</body></html>
+</body>
+</html>
