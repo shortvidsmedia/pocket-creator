@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -50,7 +49,7 @@ nav button.active{color:white;background:#30284d}
 .hidden{display:none!important}
 .pill{display:inline-block;border:1px solid #514078;color:var(--pink);padding:4px 8px;border-radius:99px;font-size:11px}
 footer{text-align:center;color:#77758f;font-size:11px;margin:26px 0}
-.status{font-size:12px;color:var(--cyan);margin-top:8px;min-height:17px}
+.status{font-size:12px;color:var(--cyan);margin-top:8px;min-height:17px;overflow-wrap:anywhere}
 .account-actions{display:flex;gap:8px;margin-top:10px}
 .account-actions button{flex:1}
 .search{margin:12px 0}
@@ -62,7 +61,6 @@ footer{text-align:center;color:#77758f;font-size:11px;margin:26px 0}
  <div><div class="brand">✦ POCKET CREATOR</div><div class="tag">CREATE WITHOUT LIMITS.</div></div>
  <select id="language" aria-label="Language"><option value="en">EN</option><option value="tr">TR</option></select>
 </header>
-
 <main>
 <section id="home">
  <div class="hero">
@@ -70,7 +68,6 @@ footer{text-align:center;color:#77758f;font-size:11px;margin:26px 0}
   <h1 data-i="headline">Turn ideas into content.</h1>
   <p data-i="subhead">Plan, write and save your next post — right from your phone.</p>
  </div>
-
  <div class="panel" id="accountPanel">
   <h2 data-i="account">Your account</h2>
   <p class="muted" id="accountInfo" data-i="loginPrompt">Sign in or create an account to use AI generation.</p>
@@ -84,13 +81,10 @@ footer{text-align:center;color:#77758f;font-size:11px;margin:26px 0}
     <button class="secondary" id="signUp" data-i="signUp">Create account</button>
    </div>
   </div>
-  <div class="account-actions hidden" id="signedInActions">
-   <button class="secondary" id="signOut" data-i="signOut">Sign out</button>
-  </div>
+  <div class="account-actions hidden" id="signedInActions"><button class="secondary" id="signOut" data-i="signOut">Sign out</button></div>
   <div class="status" id="authStatus" aria-live="polite"></div>
   <p class="muted" id="usageInfo"></p>
  </div>
-
  <div class="grid">
   <button class="tile" data-open="ideas"><span class="ico">💡</span><strong data-i="ideas">Content Ideas</strong><small data-i="ideasSub">Find your next post idea</small></button>
   <button class="tile" data-open="captions"><span class="ico">✍️</span><strong data-i="captions">Captions</strong><small data-i="captionsSub">Hooks, titles and descriptions</small></button>
@@ -106,59 +100,33 @@ footer{text-align:center;color:#77758f;font-size:11px;margin:26px 0}
   <button class="tile" data-open="library"><span class="ico">📚</span><strong data-i="library">My Library</strong><small data-i="librarySub">Your saved content</small></button>
   <button class="tile" data-open="planner"><span class="ico">🗓️</span><strong data-i="planner">Content Planner</strong><small data-i="plannerSub">A simple weekly plan</small></button>
  </div>
-
- <div class="panel">
-  <span class="pill" data-i="starter">CREATOR TOOLKIT</span>
-  <h2 data-i="quickTitle">A small step, a better post.</h2>
-  <p class="muted" data-i="quickText">Choose a tool above. Your saved items stay on this device.</p>
- </div>
+ <div class="panel"><span class="pill" data-i="starter">CREATOR TOOLKIT</span><h2 data-i="quickTitle">A small step, a better post.</h2><p class="muted" data-i="quickText">Choose a tool above. Your saved items stay on this device.</p></div>
 </section>
-
 <section id="tool" class="hidden">
  <button class="secondary" id="back" data-i="back">← Home</button>
  <div class="panel">
-  <h2 id="toolTitle">Content Ideas</h2>
-  <p class="muted" id="toolDesc"></p>
-  <div id="fields"></div>
+  <h2 id="toolTitle">Content Ideas</h2><p class="muted" id="toolDesc"></p><div id="fields"></div>
   <button class="primary" id="generate" data-i="generate">Generate with AI</button>
-  <div class="status" id="generateStatus" aria-live="polite"></div>
-  <div id="output" class="result hidden"></div>
-  <div class="row hidden" id="resultActions">
-   <button class="secondary" id="copy" data-i="copy">Copy</button>
-   <button class="secondary" id="save" data-i="save">Save to library</button>
-  </div>
+  <div class="status" id="generateStatus" aria-live="polite"></div><div id="output" class="result hidden"></div>
+  <div class="row hidden" id="resultActions"><button class="secondary" id="copy" data-i="copy">Copy</button><button class="secondary" id="save" data-i="save">Save to library</button></div>
  </div>
 </section>
-
 <section id="librarySection" class="hidden">
  <button class="secondary" id="libraryBack" data-i="back">← Home</button>
- <div class="panel">
-  <h2 data-i="library">My Library</h2>
-  <p class="muted" data-i="localNote">Saved only on this device.</p>
-  <input class="search" id="librarySearch" type="search" data-placeholder="searchSaved" placeholder="Search saved content...">
-  <div id="savedList"></div>
- </div>
+ <div class="panel"><h2 data-i="library">My Library</h2><p class="muted" data-i="localNote">Saved only on this device.</p><input class="search" id="librarySearch" type="search" data-placeholder="searchSaved" placeholder="Search saved content..."><div id="savedList"></div></div>
 </section>
-
 <section id="plannerSection" class="hidden">
  <button class="secondary" id="plannerBack" data-i="back">← Home</button>
- <div class="panel">
-  <h2 data-i="planner">Content Planner</h2>
-  <p class="muted" data-i="plannerIntro">A simple starter plan for the week.</p>
-  <div id="week"></div>
- </div>
+ <div class="panel"><h2 data-i="planner">Content Planner</h2><p class="muted" data-i="plannerIntro">A simple starter plan for the week.</p><div id="week"></div></div>
 </section>
-
 <footer>POCKET CREATOR · BETA 0.3 · <span data-i="offline">Works offline after first visit</span></footer>
 </main>
-
 <nav>
  <button class="active" data-nav="home">⌂ <span data-i="home">Home</span></button>
  <button data-nav="ideas">💡 <span data-i="ideas">Ideas</span></button>
  <button data-nav="scripts">🎬 <span data-i="scripts">Scripts</span></button>
  <button data-nav="library">📚 <span data-i="library">Library</span></button>
 </nav>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Public Supabase project settings. Keep secret keys on the server only. */
@@ -319,14 +287,12 @@ function openTool(name){
   }else{
    addField("topic",t("topic"),"text",t("topicPlaceholder"));
   }
-
   addField("platform",t("platform"),"select","",t("platformOptions"));
   addField("tone",t("tone"),"select","",t("toneOptions"));
   addField("audience",t("audience"),"text","");
   if(name==="carousel")addField("slides",t("slidesLabel"),"number");
   if(name==="enhancer"||name==="titles")addField("extra",t("extraLabel"),"textarea",t("extraPlaceholder"));
  }
-
  $("generate").onclick=generate;
 }
 
@@ -337,7 +303,6 @@ function buildPrompt(){
   if(!voice)return {error:lang==="tr"?"Marka üslubunu yaz.":"Enter your brand voice."};
   return {brandOnly:true,voice};
  }
-
  const topic=$("f_topic")?.value.trim()||"";
  const content=$("f_content")?.value.trim()||"";
  const platform=$("f_platform")?.value||"";
@@ -345,40 +310,22 @@ function buildPrompt(){
  const audience=$("f_audience")?.value.trim()||"";
  const extra=$("f_extra")?.value.trim()||"";
  const slides=$("f_slides")?.value||"7";
-
  if(!topic&&!content)return {error:t("enterTopic")};
-
  const language=lang==="tr"?"Turkish":"English";
  const typeNames={
-  ideas:"social media content ideas",
-  captions:"social media caption with a strong hook",
-  scripts:"short-form video script",
-  hashtags:"relevant social media hashtags",
-  hooks:"scroll-stopping viral-style opening hooks",
-  pack:"a complete multi-platform content package",
-  enhancer:"an improved version of the supplied content",
-  score:"a detailed content quality evaluation",
-  carousel:"a slide-by-slide social media carousel",
-  titles:"clickable titles and thumbnail concepts"
+  ideas:"social media content ideas",captions:"social media caption with a strong hook",
+  scripts:"short-form video script",hashtags:"relevant social media hashtags",
+  hooks:"scroll-stopping viral-style opening hooks",pack:"a complete multi-platform content package",
+  enhancer:"an improved version of the supplied content",score:"a detailed content quality evaluation",
+  carousel:"a slide-by-slide social media carousel",titles:"clickable titles and thumbnail concepts"
  };
-
  let prompt="";
  if(current==="enhancer"||current==="score"){
-  prompt=`Task: ${typeNames[current]}.
-Existing content:
-${content}
-`;
+  prompt=`Task: ${typeNames[current]}.\nExisting content:\n${content}\n`;
  }else{
-  prompt=`Task: Create ${typeNames[current]||"social media content"}.
-Topic: ${topic}
-`;
+  prompt=`Task: Create ${typeNames[current]||"social media content"}.\nTopic: ${topic}\n`;
  }
-
- prompt+=`Platform: ${platform||"Instagram"}.
-Tone: ${tone||"Friendly"}.
-Target audience: ${audience||"General audience"}.
-Language: ${language}.
-`;
+ prompt+=`Platform: ${platform||"Instagram"}.\nTone: ${tone||"Friendly"}.\nTarget audience: ${audience||"General audience"}.\nLanguage: ${language}.\n`;
  if(brand)prompt+=`Brand voice guidelines: ${brand}.\n`;
  if(current==="pack")prompt+="Create separate, optimized versions for Instagram, TikTok and YouTube Shorts. Do not simply repeat the same text.\n";
  if(current==="carousel")prompt+=`Create exactly ${slides} slides. Give each slide a headline and concise body text. Make slide 1 compelling and finish with a call to action.\n`;
@@ -392,10 +339,8 @@ Language: ${language}.
 async function generate(){
  const {data:{session}}=await sb.auth.getSession();
  if(!session){$("generateStatus").textContent=t("needLogin");return}
-
  const request=buildPrompt();
  if(request.error){$("generateStatus").textContent=request.error;return}
-
  if(request.brandOnly){
   try{
    localStorage.setItem(BRAND_KEY,request.voice);
@@ -406,11 +351,9 @@ async function generate(){
    return;
   }
  }
-
  $("generate").disabled=true;
  $("generate").textContent=t("working");
  $("generateStatus").textContent=t("working");
-
  try{
   const {data,error}=await sb.functions.invoke("generate-content-groq",{
    body:{prompt:request.prompt,platform:request.platform}
@@ -418,7 +361,6 @@ async function generate(){
   if(error)throw error;
   const generated=data?.text||data?.content||data?.generated_text||data?.result||data?.output;
   if(!generated)throw new Error(data?.error||"The AI response was empty.");
-
   lastOutput=generated;
   $("output").textContent=generated;
   $("output").classList.remove("hidden");
@@ -426,8 +368,22 @@ async function generate(){
   $("generateStatus").textContent="";
  }catch(err){
   let msg=err?.message||t("genericError");
+  let details="";
+  if(err?.context){
+   const ctx=err.context;
+   if(ctx.status)details+=" HTTP "+ctx.status;
+   if(typeof ctx.clone==="function"){
+    try{
+     const body=await ctx.clone().text();
+     if(body)details+=" | "+body.slice(0,700);
+    }catch(e){}
+   }else if(typeof ctx==="string"){
+    details+=" | "+ctx.slice(0,700);
+   }
+  }
+  if(err?.cause?.message)details+=" | "+err.cause.message;
   if(/daily_limit_reached|limit/i.test(msg))msg=t("limit");
-  $("generateStatus").textContent=msg;
+  $("generateStatus").textContent=msg+details;
  }finally{
   $("generate").disabled=false;
   $("generate").textContent=t("generate");
@@ -461,12 +417,10 @@ function renderLibrary(){
  const list=$("savedList");
  list.innerHTML="";
  const filtered=arr.filter(item=>(item.text||"").toLowerCase().includes(query)||(item.type||"").toLowerCase().includes(query));
-
  if(!filtered.length){
   list.textContent=arr.length?t("noResults"):t("empty");
   return;
  }
-
  filtered.forEach(item=>{
   const d=document.createElement("div");d.className="item";
   const title=document.createElement("strong");
@@ -477,7 +431,6 @@ function renderLibrary(){
   p.style.overflowWrap="anywhere";
   const actions=document.createElement("div");
   actions.className="item-actions";
-
   const makeButton=(label,handler)=>{
    const b=document.createElement("button");
    b.className="secondary";
@@ -485,7 +438,6 @@ function renderLibrary(){
    b.onclick=handler;
    actions.appendChild(b);
   };
-
   makeButton(t("edit"),()=>{
    const revised=prompt(t("editPrompt"),item.text||"");
    if(revised===null)return;
@@ -493,13 +445,11 @@ function renderLibrary(){
    const target=all.find(x=>String(x.id)===String(item.id));
    if(target){target.text=revised;writeSaved(all);renderLibrary()}
   });
-
   makeButton(t("duplicate"),()=>{
    const all=readSaved();
    all.unshift({...item,id:Date.now()+"_"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString()});
    writeSaved(all);renderLibrary();
   });
-
   makeButton(t("share"),async()=>{
    try{
     if(navigator.share){
@@ -512,18 +462,15 @@ function renderLibrary(){
     if(e.name!=="AbortError")alert(t("shareError"));
    }
   });
-
   makeButton(t("delete"),()=>{
    if(!confirm(t("confirmDelete")))return;
    writeSaved(readSaved().filter(x=>String(x.id)!==String(item.id)));
    renderLibrary();
   });
-
   d.append(title,p,actions);
   list.appendChild(d);
  });
 }
-
 $("librarySearch").addEventListener("input",renderLibrary);
 
 function renderPlanner(){
@@ -536,7 +483,6 @@ function renderPlanner(){
   $("week").appendChild(d);
  });
 }
-
 function openLibrary(){renderLibrary();show("librarySection")}
 function openPlanner(){renderPlanner();show("plannerSection")}
 
@@ -548,7 +494,6 @@ document.querySelectorAll("[data-open]").forEach(b=>{
   else openTool(name);
  };
 });
-
 document.querySelectorAll("[data-nav]").forEach(b=>{
  b.onclick=()=>{
   document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
@@ -559,7 +504,6 @@ document.querySelectorAll("[data-nav]").forEach(b=>{
   else openTool(n);
  };
 });
-
 $("back").onclick=()=>show("home");
 $("libraryBack").onclick=()=>show("home");
 $("plannerBack").onclick=()=>show("home");
@@ -567,7 +511,6 @@ $("plannerBack").onclick=()=>show("home");
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
-
 applyLanguage();
 renderPlanner();
 refreshAuthUI();
