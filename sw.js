@@ -1,5 +1,5 @@
 
-const CACHE = "pocket-creator-v2";
+const CACHE = "pocket-creator-v3";
 
 const ASSETS = [
   "./",
